@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .timer-pulse {
+    animation: pulse-timer 1s ease-in-out infinite;
+  }
+  
+  .timer-glow {
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.4));
+  }
+  
+  .idea-input-focus {
+    @apply ring-2 ring-blue-500/20 border-blue-500;
+  }
+  
+  .idea-input-warning {
+    @apply ring-2 ring-red-500/20 border-red-500 bg-red-50;
+    animation: warning-pulse 0.5s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-timer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes warning-pulse {
+  0%, 100% {
+    background-color: rgb(254 242 242);
+  }
+  50% {
+    background-color: rgb(254 226 226);
+  }
+}
